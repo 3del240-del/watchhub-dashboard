@@ -174,7 +174,8 @@ function loadOrders(){
       el('orders').innerHTML=list.length?list.map(function(o){
         var phone=String(o.phone||''), masked=phone.length>=4?('•••• '+phone.slice(-4)):phone;
         var when=o.created_at?new Date(o.created_at).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}):'';
-        return '<div class="order"><div class="top"><span class="id">'+(o.id||'')+'</span><span>'+money(o.total)+' جنيه</span></div>'+
+        var isTest=String(o.notes||'').indexOf('[تجريبي]')===0;
+        return '<div class="order"><div class="top"><span class="id">'+(o.id||'')+(isTest?'<span style="font-size:10px;border:1px solid #c9a227;color:#e4c766;border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle">طلب تجريبي</span>':'')+'</span><span>'+money(o.total)+' جنيه</span></div>'+
           '<div class="who">'+(o.name||'')+'</div>'+
           '<div class="meta">'+masked+' · '+(o.gov||'')+' · '+when+'</div>'+
           '<div class="items">'+(o.items||'')+'</div>'+
