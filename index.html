@@ -56,7 +56,7 @@ textarea{min-height:74px;resize:vertical}
 .gate p{color:var(--muted);font-size:13.5px;line-height:1.9;margin:0 0 4px}
 footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.9}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-</style>
+.order .actions{margin-top:4px}.order .del{padding:7px 14px;font-size:12.5px;color:#E6A3A3;border-color:#5a3434}</style>
 </head>
 <body>
 <div class="wrap">
@@ -167,12 +167,22 @@ function loadOrders(){
         return '<div class="order"><div class="top"><span class="id">'+(o.id||'')+'</span><span>'+money(o.total)+' جنيه</span></div>'+
           '<div class="who">'+(o.name||'')+'</div>'+
           '<div class="meta">'+masked+' · '+(o.gov||'')+' · '+when+'</div>'+
-          '<div class="items">'+(o.items||'')+'</div></div>';
+          '<div class="items">'+(o.items||'')+'</div>'+
+          '<div class="actions"><button class="btn ghost del" data-id="'+String(o.id||'').replace(/[^A-Za-z0-9_-]/g,'')+'">حذف الطلب</button></div></div>';
       }).join(''):'<div class="empty">مفيش طلبات لسه</div>';
     })
     .catch(function(e){ el('orders').innerHTML='<div class="empty">'+e.message+'</div>'; });
 }
 el('reloadOrders').onclick=loadOrders;
+el('orders').addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.del'); if(!b) return;
+  var id=b.dataset.id; if(!id||!confirm('تحذف الطلب '+id+' نهائيًا؟')) return;
+  b.disabled=true;
+  fetch(SB+'/rest/v1/orders?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:Object.assign(hdr(true),{'Prefer':'return=representation'})})
+    .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+    .then(function(rows){ if(!rows.length) throw new Error(); loadOrders(); })
+    .catch(function(){ b.disabled=false; alert('معرفناش نحذف الطلب. سجّل دخول تاني وجرّب.'); });
+});
 setInterval(function(){ if(session&&!el('tab-orders').classList.contains('hide')) loadOrders(); },60000);
 
 function loadProducts(){
