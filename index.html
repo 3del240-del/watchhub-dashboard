@@ -156,9 +156,19 @@ el('logout').onclick=function(){ localStorage.removeItem(SESSION); session=null;
   };
 });
 
+function refreshToken(){
+  if(!session||!session.refresh_token) return Promise.reject(new Error('no session'));
+  return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})})
+    .then(function(r){ if(!r.ok) throw new Error('expired'); return r.json(); })
+    .then(function(j){ session.access_token=j.access_token; session.refresh_token=j.refresh_token||session.refresh_token; session.expires_at=Date.now()+((j.expires_in||3600)*1000); localStorage.setItem(SESSION,JSON.stringify(session)); return session; });
+}
+function ensure(){
+  if(session&&session.expires_at&&session.expires_at-Date.now()>120000) return Promise.resolve(session);
+  return refreshToken().catch(function(){ localStorage.removeItem(SESSION); session=null; paint(); throw new Error('الجلسة خلصت، سجّل دخول تاني.'); });
+}
 function loadOrders(){
-  fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc&limit=50',{headers:hdr(true),cache:'no-store'})
-    .then(function(r){ if(r.status===401) throw new Error('الجلسة خلصت، سجّل دخول تاني.'); if(!r.ok) throw new Error('مش قادرين نقرا الطلبات دلوقتي.'); return r.json(); })
+  ensure().then(function(){ return fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc&limit=50',{headers:hdr(true),cache:'no-store'}); })
+    .then(function(r){ if(r.status===401){ localStorage.removeItem(SESSION); session=null; paint(); throw new Error('الجلسة خلصت، سجّل دخول تاني.'); } if(!r.ok) throw new Error('مش قادرين نقرا الطلبات دلوقتي.'); return r.json(); })
     .then(function(list){
       el('ordCount').textContent=list.length?'('+list.length+')':'';
       el('orders').innerHTML=list.length?list.map(function(o){
@@ -178,7 +188,7 @@ el('orders').addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.del'); if(!b) return;
   var id=b.dataset.id; if(!id||!confirm('تحذف الطلب '+id+' نهائيًا؟')) return;
   b.disabled=true;
-  fetch(SB+'/rest/v1/orders?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:Object.assign(hdr(true),{'Prefer':'return=representation'})})
+  ensure().then(function(){ return fetch(SB+'/rest/v1/orders?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:Object.assign(hdr(true),{'Prefer':'return=representation'})}); })
     .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
     .then(function(rows){ if(!rows.length) throw new Error(); loadOrders(); })
     .catch(function(){ b.disabled=false; alert('معرفناش نحذف الطلب. سجّل دخول تاني وجرّب.'); });
@@ -218,7 +228,7 @@ el('addProd').onclick=function(){
     var row={id:(en||name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString().slice(-4),
              name:name, en:en||String(name).toUpperCase(), cat:cat, price:price, desc_text:desc||'وصف من صاحب المحل.',
              photo:photoPath||'', tag:''};
-    return fetch(SB+'/rest/v1/products',{method:'POST',headers:hdr(true),body:JSON.stringify(row)});
+    return ensure().then(function(){ return fetch(SB+'/rest/v1/products',{method:'POST',headers:hdr(true),body:JSON.stringify(row)}); });
   }).then(function(r){
     if(!r.ok) throw new Error('المتجر رفض الحفظ. جرّب تاني.');
     say(msg,'تمام، الساعة اتحفظت وهتظهر في المتجر فوراً.',true);
