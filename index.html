@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة ووتش هَب · إدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C1012;--panel:#141A1D;--line:#253034;--ink:#E9EDEF;--muted:#93A0A6;--gold:#C9A227;--gold-s:#E4C766;--ok:#3FA36B;--bad:#C4544B}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 80% -10%,#182226 0%,#0C1012 55%) fixed;color:var(--ink);font-family:'Tajawal',system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(160deg,#1E2A2F,#131A1D);border:1px solid var(--line);color:var(--gold-s);font-family:'El Messiri',serif;font-size:19px}
+.brand b{font-family:'El Messiri',serif;font-size:17px;display:block;line-height:1.3}
+.brand small{color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--panel)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-family:'El Messiri',serif;font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+h2 span{font-family:'Tajawal';font-size:11.5px;color:var(--muted);font-weight:400}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0F1417;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 13px;font-family:inherit;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:74px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--gold);color:#14181A}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn:disabled{opacity:.5;cursor:default}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
+.msg{margin-top:12px;font-size:13px;padding:10px 13px;border-radius:10px;display:none}
+.msg.ok{display:block;background:rgba(63,163,107,.12);color:#8FD9AF;border:1px solid rgba(63,163,107,.35)}
+.msg.bad{display:block;background:rgba(196,84,75,.12);color:#F0A9A2;border:1px solid rgba(196,84,75,.35)}
+.orders{display:grid;gap:10px}
+.order{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#101619;display:grid;gap:5px}
+.order .top{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.order .id{color:var(--gold-s);font-weight:700;font-size:12.5px;letter-spacing:.03em}
+.order .who{font-weight:700}
+.order .meta{color:var(--muted);font-size:12.5px;line-height:1.8}
+.order .items{color:#C6CDD1;font-size:12.5px;line-height:1.85;border-top:1px dashed var(--line);padding-top:7px;margin-top:3px}
+.empty{color:var(--muted);font-size:13px;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.plist{display:grid;gap:8px;margin-top:6px}
+.prow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#101619}
+.prow img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#0B0F11}
+.prow .n{flex:1}
+.prow .n small{display:block;color:var(--muted);font-size:11.5px}
+.prow .p{color:var(--gold-s);font-weight:700}
+.gate{max-width:520px;margin:8vh auto}
+.gate h1{font-family:'El Messiri',serif;font-size:26px;margin:0 0 8px}
+.gate p{color:var(--muted);font-size:13.5px;line-height:1.9;margin:0 0 4px}
+.hide{display:none!important}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;font-family:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--gold);color:#14181A;border-color:var(--gold);font-weight:700}
+footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.9}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">W</div>
+      <div><b>لوحة ووتش هَب</b><small>إدارة المنتجات والطلبات</small></div>
+    </div>
+    <div class="pill" id="connState">مش متوصل</div>
+  </header>
+
+  <!-- gate -->
+  <div id="gate" class="card gate">
+    <h1>افتح اللوحة</h1>
+    <p>اللوحة دي بتشتغل بحساب جيت هَب بتاع المحل. الصق التوكن مرة واحدة، وبعد كده المتصفح بيفتكره على الجهاز ده بس.</p>
+    <label for="tok">GitHub token</label>
+    <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    <div class="actions">
+      <button class="btn" id="saveTok">افتح اللوحة</button>
+      <button class="btn ghost" id="forget">امسح التوكن من الجهاز</button>
+    </div>
+    <div class="msg" id="gateMsg"></div>
+    <div class="hint">التوكن بيتخزن في localStorage على المتصفح ده، مش في الصفحة ولا في أي ملف مرفوع. لو مسحت بيانات المتصفح هتحتاج تلصقه تاني.</div>
+  </div>
+
+  <!-- app -->
+  <div id="app" class="hide">
+    <div class="tabs">
+      <button class="tab on" data-tab="orders">الطلبات</button>
+      <button class="tab" data-tab="products">المنتجات</button>
+    </div>
+
+    <section id="tab-orders">
+      <div class="card">
+        <h2>آخر الطلبات <span id="ordCount"></span></h2>
+        <div class="orders" id="orders"><div class="empty">بيحمّل…</div></div>
+        <div class="hint">الأرقام مختصرة لآخر ٤ أرقام، والتفاصيل الكاملة في إيميل الطلب نفسه. الطلبات بتوصل على إيميل المحل أول ما العميل يبعت.</div>
+        <div class="actions"><button class="btn ghost" id="reloadOrders">حدّث الطلبات</button></div>
+      </div>
+    </section>
+
+    <section id="tab-products" class="hide">
+      <div class="card">
+        <h2>المنتجات في المتجر <span id="pCount"></span></h2>
+        <div class="plist" id="plist"><div class="empty">بيحمّل…</div></div>
+      </div>
+
+      <div class="card">
+        <h2>أضف ساعة جديدة</h2>
+        <div class="row">
+          <div><label for="fName">اسم الساعة بالعربي</label><input id="fName" placeholder="برساج أزرق"></div>
+          <div><label for="fEn">الاسم على الفيديو (اختياري)</label><input id="fEn" placeholder="BLUE PRESAGE"></div>
+        </div>
+        <div class="row">
+          <div><label for="fCat">القسم</label>
+            <select id="fCat"><option>برساج</option><option>ديفر</option><option>كلاسيك</option></select>
+          </div>
+          <div><label for="fPrice">السعر بالجنيه</label><input id="fPrice" type="number" min="1" step="50" placeholder="2900"></div>
+        </div>
+        <label for="fDesc">وصف قصير</label>
+        <textarea id="fDesc" placeholder="مينا أسود وسوار جلد، مقاس واحد."></textarea>
+        <label for="fPhoto">صورة الساعة</label>
+        <input id="fPhoto" type="file" accept="image/*">
+        <div class="actions">
+          <button class="btn" id="addProd">أضف الساعة للمتجر</button>
+        </div>
+        <div class="msg" id="pMsg"></div>
+        <div class="hint">لما تضيف الساعة، اللوحة بترفع الصورة وبتحفظ المنتجات في ملف المتجر على جيت هَب، والمتجر بيقرا الملف ده أول ما يفتح.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>صفحة إدارة خاصة · مش مربوطة من المتجر · <span id="repoLabel">3del240-del/watchhub-demo</span></footer>
+</div>
+
+<script>
+var OWNER='3del240-del', STORE_REPO='watchhub-demo';
+var API='https://api.github.com/repos/'+OWNER+'/'+STORE_REPO+'/contents/';
+var STORE_URL='https://'+OWNER+'.github.io/'+STORE_REPO+'/';
+var TOK_KEY='wh_dash_token';
+var tok=localStorage.getItem(TOK_KEY)||'';
+
+function el(id){return document.getElementById(id);}
+function say(node,text,ok){node.textContent=text;node.className='msg '+(ok?'ok':'bad');}
+function gh(path,opts){
+  opts=opts||{};
+  opts.headers=Object.assign({'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opts.headers||{});
+  return fetch(path,opts).then(function(r){
+    if(r.status===401||r.status===403) throw new Error('التوكن مرفوض أو مش معاه صلاحية كتابة على المحتوى.');
+    if(r.status===404) throw new Error('مش لاقي الملف أو الريبو. اتأكد من صلاحيات التوكن.');
+    if(!r.ok) return r.text().then(function(t){throw new Error('جيت هَب رفض العملية ('+r.status+').');});
+    return r.json();
+  });
+}
+function b64(str){return btoa(unescape(encodeURIComponent(str)));}
+function unb64(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,''))));}
+
+function openApp(){
+  el('gate').classList.add('hide');
+  el('app').classList.remove('hide');
+  el('connState').textContent='متوصل · '+OWNER;
+  loadProducts(); loadOrders();
+}
+
+el('saveTok').onclick=function(){
+  var v=el('tok').value.trim();
+  if(!v){say(el('gateMsg'),'الصق التوكن الأول.',false);return;}
+  tok=v;
+  gh(API+'products.json',{method:'GET'}).then(function(){
+    localStorage.setItem(TOK_KEY,tok); openApp();
+  }).catch(function(e){ say(el('gateMsg'),e.message,false); });
+};
+el('forget').onclick=function(){localStorage.removeItem(TOK_KEY);tok='';el('tok').value='';el('app').classList.add('hide');el('gate').classList.remove('hide');el('connState').textContent='مش متوصل';};
+if(tok){ gh(API+'products.json',{method:'GET'}).then(openApp).catch(function(){localStorage.removeItem(TOK_KEY);tok='';}); }
+
+[].forEach.call(document.querySelectorAll('.tab'),function(t){
+  t.onclick=function(){
+    [].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.remove('on');});
+    t.classList.add('on');
+    el('tab-orders').classList.toggle('hide',t.dataset.tab!=='orders');
+    el('tab-products').classList.toggle('hide',t.dataset.tab!=='products');
+  };
+});
+
+var productsFile=null;
+function loadProducts(){
+  gh(API+'products.json',{method:'GET'}).then(function(f){
+    productsFile=f;
+    var list=JSON.parse(unb64(f.content));
+    el('pCount').textContent=list.length+' ساعة';
+    el('plist').innerHTML=list.map(function(p){
+      return '<div class="prow">'+(p.photo?'<img src="'+STORE_URL+p.photo+'" alt="">':'<img alt="">')+
+        '<div class="n">'+p.name+'<small>'+p.cat+' · '+(p.en||'')+'</small></div>'+
+        '<div class="p">'+new Intl.NumberFormat('ar-EG').format(p.price)+' جنيه</div></div>';
+    }).join('')||'<div class="empty">مفيش منتجات لسه</div>';
+  }).catch(function(e){ el('plist').innerHTML='<div class="empty">'+e.message+'</div>'; });
+}
+
+function loadOrders(){
+  fetch(STORE_URL+'orders.json?t='+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(list){
+    list=(list||[]).slice().sort(function(a,b){return (b.ts||'').localeCompare(a.ts||'');});
+    el('ordCount').textContent=list.length?'('+list.length+')':'';
+    el('orders').innerHTML=list.length?list.map(function(o){
+      var phone=String(o.phone||''), masked=phone.length>=4?('•••• '+phone.slice(-4)):phone;
+      return '<div class="order"><div class="top"><span class="id">'+(o.id||'')+'</span><span>'+new Intl.NumberFormat('ar-EG').format(o.total||0)+' جنيه</span></div>'+
+        '<div class="who">'+(o.name||'')+'</div>'+
+        '<div class="meta">'+masked+' · '+(o.gov||'')+' · '+(o.tsText||o.ts||'')+'</div>'+
+        '<div class="items">'+(o.items||'')+'</div></div>';
+    }).join(''):'<div class="empty">مفيش طلبات متسجلة لسه</div>';
+  }).catch(function(){ el('orders').innerHTML='<div class="empty">مش قادر يقرا الطلبات دلوقتي</div>'; });
+}
+el('reloadOrders').onclick=loadOrders;
+
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||('watch-'+Date.now());}
+
+function commitFile(path,base64content,message){
+  return gh(API+path,{method:'GET'}).then(function(f){return f.sha;}).catch(function(){return null;})
+    .then(function(sha){
+      var body={message:message,content:base64content,branch:'main'};
+      if(sha) body.sha=sha;
+      return gh(API+path,{method:'PUT',body:JSON.stringify(body)});
+    });
+}
+
+el('addProd').onclick=function(){
+  var name=el('fName').value.trim(), en=el('fEn').value.trim(), cat=el('fCat').value,
+      price=parseInt(el('fPrice').value,10), desc=el('fDesc').value.trim(),
+      file=el('fPhoto').files[0], msg=el('pMsg'), btn=el('addProd');
+  if(!name||!price){say(msg,'اكتب الاسم والسعر.',false);return;}
+  btn.disabled=true; say(msg,'بيرفع…',true);
+  var photoPath='';
+  var chain=Promise.resolve();
+  if(file){
+    chain=chain.then(function(){ return new Promise(function(res,rej){
+      var fr=new FileReader();
+      fr.onload=function(){
+        var b64=String(fr.result).split(',')[1];
+        var ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+        photoPath='photos/'+slug(en||name)+'-'+Date.now().toString().slice(-5)+'.'+ext;
+        commitFile(photoPath,b64,'add photo '+photoPath).then(res).catch(rej);
+      };
+      fr.onerror=rej; fr.readAsDataURL(file);
+    });});
+  }
+  chain.then(function(){
+    return gh(API+'products.json',{method:'GET'}).then(function(f){
+      var list=JSON.parse(unb64(f.content));
+      list.push({id:slug(en||name)+'-'+Date.now().toString().slice(-4),en:en||name.toUpperCase(),name:name,cat:cat,
+                 price:price,tag:'',photo:photoPath,desc:desc||'وصف من صاحب المحل.'});
+      return commitFile('products.json',b64(JSON.stringify(list,null,1)),'add product: '+name);
+    });
+  }).then(function(){
+    say(msg,'تمام، الساعة اتحفظت. المتجر هيعرضها أول ما يتحدّث.',true);
+    el('fName').value='';el('fEn').value='';el('fPrice').value='';el('fDesc').value='';el('fPhoto').value='';
+    loadProducts();
+  }).catch(function(e){ say(msg,e.message,false); }).then(function(){ btn.disabled=false; });
+};
+</script>
+</body>
+</html>
